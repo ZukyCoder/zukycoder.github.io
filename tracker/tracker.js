@@ -73,8 +73,9 @@
         if (error) reject(error); else resolve(result);
       }
       function onMessage(event) {
-        if (event.source !== frame.contentWindow || event.origin !== new URL(CONFIG.API_URL).origin &&
-            !String(event.origin).endsWith('.googleusercontent.com')) return;
+        const trustedOrigin = event.origin === 'https://script.google.com' ||
+          event.origin.endsWith('.googleusercontent.com');
+        if (!trustedOrigin) return;
         const response = event.data;
         if (!response || response.type !== 'tracker-api-response' || response.requestId !== requestId) return;
         if (response.ok) finish(null, response.data);
