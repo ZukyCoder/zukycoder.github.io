@@ -6,8 +6,8 @@
   'use strict';
 
   const CONFIG = {
-    API_URL: 'PASTE_APPS_SCRIPT_WEB_APP_EXEC_URL_HERE',
-    GOOGLE_CLIENT_ID: 'PASTE_GOOGLE_OAUTH_WEB_CLIENT_ID_HERE',
+    API_URL: 'https://script.google.com/macros/s/AKfycby-SJd8K6nyQPu22iv2HmRSgwSa5o8vZPMuc-nCchkeBPVGW6cP1guR4H_aiilXjw5t/exec',
+    GOOGLE_CLIENT_ID: '350481866064-n9op1a60bjifq2tbsm6jj67si9u1anl4.apps.googleusercontent.com',
     AUTHORIZED_EMAIL: 'zukydeveloper@gmail.com'
   };
 
