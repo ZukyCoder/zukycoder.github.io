@@ -29,6 +29,7 @@
     state.tasks = [];
     state.projects = [];
     state.topTasks = [];
+    $('apiPayload').value = '';
     $('topTasks').replaceChildren();
     $('projectsList').replaceChildren();
     $('tasksList').replaceChildren();
