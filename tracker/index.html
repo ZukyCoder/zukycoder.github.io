@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Project Tracker — Zuky Developer</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/tracker/tracker.css">
+</head>
+<body class="tracker-body">
+  <header class="site-header wrap">
+    <a class="wordmark" href="/">ZUKY<span>DEVELOPER</span><i>.</i></a>
+    <nav><a href="/">Website</a><button id="signOutButton" class="lang-switch" type="button" hidden>Sign out</button></nav>
+  </header>
+  <main class="tracker-wrap">
+    <section id="signedOut" class="auth-panel">
+      <p class="eyebrow"><span class="status-dot"></span> PRIVATE WORKSPACE</p>
+      <h1>Project<br><em>control.</em></h1>
+      <p>Sign in with the authorized Google account to view and manage your projects.</p>
+      <div id="googleButton"></div>
+      <p id="authMessage" class="muted small">Only the authorized account can access this workspace.</p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div><p class="eyebrow">ZUKY DEVELOPER / WORKSPACE</p><h1>Good work<br><em>starts here.</em></h1></div>
+        <div class="user-chip"><span id="userAvatar">Z</span><span id="userEmail">Signed in</span></div>
+      </div>
+      <div class="metric-grid">
+        <article class="metric"><span>Total tasks</span><strong id="metricTotal">—</strong></article>
+        <article class="metric"><span>High priority</span><strong id="metricHigh">—</strong></article>
+        <article class="metric"><span>Projects</span><strong id="metricProjects">—</strong></article>
+        <article class="metric"><span>Completed</span><strong id="metricDone">—</strong></article>
+      </div>
+
+      <section class="tracker-section">
+        <div class="tracker-section-heading"><div><p class="eyebrow">01 / FOCUS</p><h2>Top 3 to work on</h2></div><span class="muted">Daily shortlist</span></div>
+        <div id="topTasks" class="top-task-list"><div class="empty-state">Loading recommendations…</div></div>
+      </section>
+
+      <section class="tracker-section">
+        <div class="tracker-section-heading"><div><p class="eyebrow">02 / PORTFOLIO</p><h2>Projects</h2></div><button id="addProjectButton" class="action-button" type="button">Add project +</button></div>
+        <div id="projectsList" class="projects-list"></div>
+      </section>
+
+      <section class="tracker-section">
+        <div class="tracker-section-heading"><div><p class="eyebrow">03 / EXECUTION</p><h2>Tasks</h2></div><button id="addTaskButton" class="action-button" type="button">Add task +</button></div>
+        <div class="filters">
+          <input id="taskSearch" type="search" placeholder="Search tasks…" aria-label="Search tasks">
+          <select id="projectFilter" aria-label="Filter by project"><option value="">All projects</option></select>
+          <select id="priorityFilter" aria-label="Filter by priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+          <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Todo</option><option>In Progress</option><option>Done</option></select>
+        </div>
+        <div id="tasksList" class="tasks-list"><div class="empty-state">Loading tasks…</div></div>
+      </section>
+      <p id="dashboardMessage" class="dashboard-message" role="status"></p>
+    </section>
+  </main>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form id="editForm" method="dialog">
+      <div class="dialog-heading"><h2 id="dialogTitle">Edit item</h2><button class="dialog-close" value="cancel" aria-label="Close">×</button></div>
+      <input type="hidden" id="editId">
+      <label id="nameLabel">Name<input id="editName" required maxlength="200"></label>
+      <label id="projectLabel" hidden>Project<select id="editProject"></select></label>
+      <label id="priorityLabel" hidden>Priority<select id="editPriority"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+      <label id="statusLabel" hidden>Status<select id="editStatus"><option>Todo</option><option>In Progress</option><option>Done</option></select></label>
+      <label id="projectStatusLabel" hidden>Project status<select id="editProjectStatus"><option>Active</option><option>Standby</option><option>On Store Review</option><option>On Test</option></select></label>
+      <label id="platformLabel" hidden>Platform<input id="editPlatform" maxlength="80"></label>
+      <label id="notesLabel" hidden>Notes<textarea id="editNotes" rows="3"></textarea></label>
+      <label id="deadlineLabel" hidden>Deadline<input id="editDeadline" type="date"></label>
+      <div class="dialog-actions"><button type="button" id="cancelEdit" class="secondary-button">Cancel</button><button type="submit" class="action-button">Save changes</button></div>
+    </form>
+  </dialog>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="/tracker/tracker.js"></script>
+</body>
+</html>
