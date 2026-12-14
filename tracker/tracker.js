@@ -198,7 +198,7 @@
       row.append(main);
       const select = el('select', 'project-status-select');
       select.setAttribute('aria-label', `Status for ${project.name}`);
-      ['Active', 'Standby', 'On Store Review', 'On Test'].forEach(status => {
+      ['Unspecified', 'Active', 'Standby', 'On Store Review', 'On Test'].forEach(status => {
         const option = el('option', '', status); option.value = status; option.selected = status === project.status; select.append(option);
       });
       select.addEventListener('change', () => updateProject(project.name, { status: select.value }));
