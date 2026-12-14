@@ -75,7 +75,7 @@
       function onMessage(event) {
         const trustedOrigin = event.origin === 'https://script.google.com' ||
           event.origin.endsWith('.googleusercontent.com');
-        if (!trustedOrigin) return;
+        if (event.source !== frame.contentWindow || !trustedOrigin) return;
         const response = event.data;
         if (!response || response.type !== 'tracker-api-response' || response.requestId !== requestId) return;
         if (response.ok) finish(null, response.data);
