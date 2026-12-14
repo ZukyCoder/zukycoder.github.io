@@ -74,6 +74,10 @@
       <div class="dialog-actions"><button type="button" id="cancelEdit" class="secondary-button">Cancel</button><button type="submit" class="action-button">Save changes</button></div>
     </form>
   </dialog>
+  <iframe id="apiFrame" name="trackerApiFrame" title="Private tracker API response" hidden></iframe>
+  <form id="apiForm" method="post" target="trackerApiFrame" hidden>
+    <input id="apiPayload" name="payload" type="hidden">
+  </form>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="/tracker/tracker.js"></script>
 </body>
