@@ -76,7 +76,9 @@
       function onMessage(event) {
         const trustedOrigin = event.origin === 'https://script.google.com' ||
           event.origin.endsWith('.googleusercontent.com');
-        if (event.source !== frame.contentWindow || !trustedOrigin) return;
+        // Apps Script HTML Service may introduce a nested sandbox frame.
+        // Match the request nonce and accept only Google-hosted response origins.
+        if (!trustedOrigin) return;
         const response = event.data;
         if (!response || response.type !== 'tracker-api-response' || response.requestId !== requestId) return;
         if (response.ok) finish(null, response.data);
