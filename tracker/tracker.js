@@ -26,9 +26,16 @@
   function showSignedOut(message) {
     state.idToken = null;
     state.email = null;
+    state.tasks = [];
+    state.projects = [];
+    state.topTasks = [];
+    $('topTasks').replaceChildren();
+    $('projectsList').replaceChildren();
+    $('tasksList').replaceChildren();
     $('signedOut').hidden = false;
     $('dashboard').hidden = true;
     $('signOutButton').hidden = true;
+    $('refreshButton').hidden = true;
     if (message) $('authMessage').textContent = message;
   }
 
@@ -36,6 +43,7 @@
     $('signedOut').hidden = true;
     $('dashboard').hidden = false;
     $('signOutButton').hidden = false;
+    $('refreshButton').hidden = false;
     $('userEmail').textContent = state.email || '';
     $('userAvatar').textContent = (state.email || 'Z').charAt(0).toUpperCase();
   }
@@ -332,6 +340,7 @@
     finally { button.disabled = false; }
   }
 
+  $('refreshButton').addEventListener('click', () => refreshDashboard('Dashboard refreshed.'));
   $('signOutButton').addEventListener('click', () => {
     if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
     showSignedOut('You have signed out.');
